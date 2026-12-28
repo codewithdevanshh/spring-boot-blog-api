@@ -1,8 +1,21 @@
-# Blog and comments API
+# Spring Boot Blog API
 
 A Spring Boot REST service for writing blog posts and attaching comments to them. Start with a post, use its generated ID to add a comment, then retrieve the conversation for that post.
 
 **Java 21 · Spring Boot 3.3 · Spring Data JPA · MySQL · Maven**
+
+## Request lifecycle
+
+```mermaid
+flowchart TD
+  A["HTTP request"] --> B["Controller and DTO validation"]
+  B --> C["Blog or comment service"]
+  C --> D["JPA repository"]
+  D --> E["MySQL"]
+  C -->|Missing resource| F["Exception handler"]
+```
+
+The [blog controller](src/main/java/com/controller/BlogController.java) handles individual posts. The [comment controller](src/main/java/com/controller/CommentController.java) accepts a blog ID to associate a comment with its post. The examples below use both resources in order.
 
 ## Run locally
 
