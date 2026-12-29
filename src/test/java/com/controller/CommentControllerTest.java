@@ -1,0 +1,30 @@
+package com.controller;
+
+import com.service.CommentService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(CommentController.class)
+class CommentControllerTest {
+    @Autowired MockMvc mvc;
+    @MockBean CommentService service;
+
+    @Test void rejectsShortCommentsBeforePersistence() throws Exception {
+        mvc.perform(post("/api/comments").contentType("application/json")
+                .content("{\"blogId\":1,\"comment\":\"hi\"}"))
+            .andExpect(status().isBadRequest());
+        verifyNoInteractions(service);
+    }
+
+    @Test void acceptsMinimumLength() throws Exception {
+        mvc.perform(post("/api/comments").contentType("application/json")
+                .content("{\"blogId\":1,\"comment\":\"hey\"}"))
+            .andExpect(status().isCreated());
+    }
+}
