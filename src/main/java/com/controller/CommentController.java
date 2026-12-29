@@ -33,7 +33,7 @@ public class CommentController {
      * - Saves the comment and returns it with HTTP 201 (Created) status.
      */
     @PostMapping
-    public ResponseEntity<CommentDto> postComment(@RequestBody CommentDto commentDto) {
+    public ResponseEntity<CommentDto> postComment(@jakarta.validation.Valid @RequestBody CommentDto commentDto) {
         return new ResponseEntity<>(commentService.postComment(commentDto), HttpStatus.CREATED);
     }
 
